@@ -1,0 +1,9 @@
+# Terraform state might contain sensitive values, never commit it.
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Real tfvars may contain the Tailscale auth Key
+terraform.tfvars
+*.auto.tfvars
