@@ -1,0 +1,37 @@
+# Pre-commit hooks: run automatically on every `git commit`.
+#
+# One-time setup on your machine:
+#   brew install pre-commit terraform gitleaks
+#   pre-commit install
+#
+# Run against the whole repo once after installing:
+#   pre-commit run --all-files
+#
+# Revs are pinned to commit SHAs (tag noted in comment) so a moved tag
+# can't silently change what runs on your machine.
+
+repos:
+  # Secret detection — the reason this file exists.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # Terraform formatting + validation before it ever reaches CI.
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: bf9dd9c695ddaf238af36f179049202358ec22b7 # v1.108.1
+    hooks:
+      - id: terraform_fmt
+      - id: terraform_validate
+        args:
+          - --init-args=-backend=false
+
+  # General hygiene.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: detect-private-key
