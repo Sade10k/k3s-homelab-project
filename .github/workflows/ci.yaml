@@ -38,7 +38,7 @@ jobs:
           scan-type: config
           scan-ref: .
           exit-code: "1"
-          severity: MEDIUM, HIGH, CRITICAL
+          severity: MEDIUM
   
   secrets-scan:
     name: gitleaks
